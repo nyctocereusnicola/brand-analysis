@@ -1,104 +1,94 @@
 # brand-analysis
 
-**A two-layer brand skill for AI agents — category economics × brand diagnosis.**
+Brand analysis for AI agents: category economics on one side, brand diagnosis on the other.
 
 English | [简体中文](README.zh-CN.md)
 
-Part of a three-skill family: [market-analysis](https://github.com/nyctocereusnicola/market-analysis) · **brand-analysis** · [competitor-analysis](https://github.com/nyctocereusnicola/competitor-analysis)
+Other skills in this set: [market-analysis](https://github.com/nyctocereusnicola/market-analysis) · [competitor-analysis](https://github.com/nyctocereusnicola/competitor-analysis)
 
-Built for WorkBuddy / Claude Code / Codex and other agents that support the [Agent Skills](https://agentskills.io) spec.
-
----
+Works with WorkBuddy, Claude Code, Codex and any agent that follows the [Agent Skills](https://agentskills.io) spec.
 
 ## What it answers
 
-Two questions, one verdict:
+Two questions, one verdict.
 
-1. **Category layer** — can money be made in this category? Which price band holds the money, who takes it, how much is left, and is this an incremental or a zero-sum game.
-2. **Brand layer** — where does this brand stand, what is its moat, and can it win?
+1. **The category.** Can money be made here? Which price band holds the margin, who takes it, how much is left, and whether the game is growing or zero-sum.
+2. **The brand.** Where does it stand, what protects it, and can it win from there.
 
-> A brand analysis without the category layer is guesswork. A category analysis without the brand layer is an empty lecture.
+The report opens with the answer in one line:
 
-Output starts with a one-sentence conclusion:
-
-> "[Brand] sits at [price band + positioning] in [category] in [market]; the profit pool sits mainly at [stage]; its biggest strength is [ ]; its biggest risk is [ ]; the position it can own is [ ]."
+> [Brand] sits in [price band] in [category] in [market]. Profit comes mainly from [stage]. Its strongest asset is [...], its biggest risk is [...], and the position it can hold is [...].
 
 ## Three modes
 
-| Mode | Trigger | Deliverable |
+| Mode | Used for | Output |
 |---|---|---|
-| **A — Brand diagnosis** | "analyse this brand", "brand audit", "how is this brand doing" | Category layer + brand layer + positions it can own |
-| **B — Category opportunity / selection** | "is this category worth playing in", "help me pick a category" | Category 6 dimensions + the 5-screen selection check |
-| **C — New brand positioning** | "I want to launch a brand in this category" | Category layer + white space + 1–3 positioning options |
+| **A — Brand diagnosis** | "analyse this brand", "brand audit" | Category layer, brand layer, positions the brand can hold |
+| **B — Category check** | "is this category worth playing in", "help me pick a category" | Category layer plus a five-point selection screen |
+| **C — New brand** | "I want to launch a brand in this category" | Category layer, open space, one to three positioning options |
 
----
+## The category layer
 
-## Category layer (6 dimensions)
+Six dimensions. Each answers one question.
 
-| Dimension | Must answer |
+| Dimension | Question |
 |---|---|
-| **C1** Size & penetration | How much of the parent category is this? Is penetration peaking? Incremental or zero-sum? |
-| **C2** Price bands & profit structure | Who buys each tier? Which stage of the value chain takes the margin? |
-| **C3** Category concentration | Who defines the category? Who controls the shelf? |
-| **C4** Consumer choice logic | How do buyers choose between brands, and why do they switch? |
-| **C5** Supply & supply chain | Can it be made? Can cost be controlled? |
-| **C6** Lifecycle & trend signals | Rising, or being replaced? |
+| **C1** Size and penetration | How much of the parent category is this, is penetration near its ceiling, and is the game growing or zero-sum? |
+| **C2** Price bands and profit | Who buys each tier, and which stage of the value chain takes the margin? |
+| **C3** Concentration | Who defines the category, and who controls the shelf? |
+| **C4** Consumer choice | How do buyers choose between brands, and why do they switch? |
+| **C5** Supply | Can it be made, and can cost be held? |
+| **C6** Lifecycle | Is the category rising, or being replaced? |
 
-## Brand layer (8 dimensions, 1–5 score each)
+## The brand layer
 
-| Dimension | What it looks at |
+Eight dimensions, each scored 1–5 against the category.
+
+| Dimension | Looks at |
 |---|---|
-| **B1** Brand equity & awareness | share of search, social presence, associations |
-| **B2** Positioning & differentiation | positioning statement, frame of reference, POD/POP, proof, consistency |
-| **B3** Product & price architecture | SKU matrix, price ladder, hero SKU, band coverage vs category |
-| **B4** Channel & distribution | channel mix, shelf visibility, channel margin and power |
-| **B5** Content & growth engine | content pillars, cadence, outlier rate, ad angles, KOL tiers, search |
-| **B6** Voice of customer | ratings, praise themes, complaint themes, unmet needs |
-| **B7** Visual & identity | logo, packaging, consistency, shelf recognition, price-feel match (observation only) |
-| **B8** Unit economics | price, contribution margin, CAC/LTV, payback, price elasticity |
+| **B1** Brand equity | share of search, social presence, associations |
+| **B2** Positioning | positioning statement, frame of reference, points of difference and parity, proof, consistency |
+| **B3** Product and price architecture | SKU matrix, price ladder, hero SKU, coverage of the category's price bands |
+| **B4** Channel | channel mix, shelf and platform visibility, channel margin and power |
+| **B5** Content and growth engine | content pillars, cadence, outlier rate, ad angles, creator tiers, search |
+| **B6** Customer voice | ratings, praise themes, complaint themes, unmet needs |
+| **B7** Visual identity | logo, packaging, consistency, shelf recognition, price feel (observation only) |
+| **B8** Unit economics | price, contribution margin, CAC, LTV, payback, price elasticity |
 
-**Verdict (2×2):** category viable × brand strong → play / defend · category viable × brand weak → play but reposition · category weak × brand strong → migrate the brand · both weak → walk away.
+**Verdict.** Category viable and brand strong: play, and defend. Category viable and brand weak: play from a different position. Category weak and brand strong: move the brand to another category. Neither: walk away.
 
-**Selection 5-screen (Mode B):** demand validated & growing · stable repurchase cycle · unmet niche need exists · local competition not yet monopolised · unit economics work. ≥4 yes → priority; 3 → observe/validate; ≤2 → drop.
+**Selection screen (Mode B).** Demand validated and growing; repurchase cycle stable; an unmet need in some sub-segment; no local monopoly; unit economics that work. Four or more: priority. Three: validate first. Two or fewer: drop.
 
----
+## What goes into the report
 
-## What makes it different
+- Boundaries first: "In this analysis, [category] includes ..., excludes ...". Without it, sources disagree by multiples.
+- Price bands are measured by volume share and value share, not by listing rival prices.
+- Every figure is tagged `[Confirmed]`, `[Inferred]`, `[Uncertain]` or `[Gap]`, with source and date.
+- Every recommendation names four things: a price band, an audience, a channel and a point of difference. "Strengthen the brand" is not a recommendation.
+- Each report states what would prove it wrong.
+- Talk, sales and profit are kept apart: a brand that wins the feed and loses the margin is not winning.
 
-- **Category boundary is nailed down first.** "Our [category] = includes …, excludes …". Without it, sources disagree by multiples.
-- **Price band distribution, not a competitor price list.** Volume share and value share per band, plus who takes profit at each stage.
-- **Every number carries its receipt.** `[Confirmed]` / `[Inferred]` / `[Uncertain]` / `[Gap]` + source + date.
-- **Volume of talk ≠ sales ≠ profit.** A brand winning the feed and losing the margin is not winning.
-- **Every recommendation lands on four elements:** price band + audience + channel + differentiation point. No "strengthen brand building".
-- **Counter-evidence is mandatory:** what would make this conclusion wrong, and which data is the killer assumption.
+## When to use it
 
----
+- "Analyse brand X", "brand diagnosis", "brand health check"
+- "How is this category doing?", "check the price band and profit structure"
+- "Help me pick a category"
+- 中文：「品牌分析」「品牌诊断」「品类分析」「这个品类怎么样」「价格带」「选品」
 
-## When it triggers
-
-- "analyse brand X", "brand diagnosis", "brand health check"
-- "how is this category doing", "check the price band and profit structure"
-- "help me pick a category" (选品)
-- 中文：「品牌分析」「品牌诊断」「品类分析」「这个品类怎么样」「价格带 / 利润结构」「这个品牌能不能做起来」
-
----
-
-## What's inside
+## Contents
 
 ```
 brand-analysis/
-├── SKILL.md                 workflow: lock scope (Mode A/B/C) → category layer → brand layer → synthesis → verdict
+├── SKILL.md                 workflow: scope (Mode A/B/C) → category layer → brand layer → verdict
 └── references/
-    ├── category-layer.md    the 6 dimensions: metrics, formulas, quadrant, profit-pool chain, judgement
-    ├── brand-layer.md       the 8 dimensions: audit questions, 1–5 scoring anchors, score table
+    ├── category-layer.md    the six dimensions: metrics, formulas, quadrant, profit pool, judgement
+    ├── brand-layer.md       the eight dimensions: audit questions, 1–5 scoring anchors
     └── report-template.md   Mode A / B / C report skeletons
 ```
 
----
-
 ## Install
 
-1. Copy the `brand-analysis/` folder into your agent's skills directory:
+Copy the `brand-analysis/` folder into your agent's skills directory:
 
 | Agent | User-wide | Per project |
 |---|---|---|
@@ -106,23 +96,19 @@ brand-analysis/
 | **Claude Code** | `~/.claude/skills/` | `.claude/skills/` |
 | **Codex / other Agent Skills agents** | see your agent's docs | same pattern |
 
-2. Reload skills. Ask in plain language, or call `/brand-analysis`.
+Reload the skills, then ask in plain language or call `/brand-analysis`.
 
 ### Optional data layer
 
-Markdown only — **no API keys, no credentials**. Runs on built-in web search. For live social evidence it references optional companion skills (`agent-reach`, `scrapecreators-api`, plus `competitor-social-research`, `ad-library-teardown`, `comment-mining`). Missing companions never block a run: the skill records a data gap instead of guessing.
+Markdown only: no API keys, none needed. Built-in web search is enough to run. For social evidence it refers to companion skills (`agent-reach`, `scrapecreators-api`, `competitor-social-research`, `ad-library-teardown`, `comment-mining`), installed separately. If one is missing, the skill records a data gap instead of guessing.
 
----
+## Output language
 
-## Output & language
-
-Skill instructions are written in Chinese with English technical terms (CAC, LTV, SKU, POD/POP…). Reports can be delivered in Chinese, or **English-first with Chinese alongside** for client-facing use.
-
----
+Skill instructions are written in Chinese with English technical terms, matching how the author works day to day. Reports can be delivered in Chinese, or in English with Chinese alongside for client use.
 
 ## Credits
 
-Methods adapted from three MIT-licensed open-source skill libraries: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills), [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach). See [CREDITS.md](CREDITS.md).
+Methods adapted from three MIT-licensed skill libraries: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills), [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach). Details in [CREDITS.md](CREDITS.md).
 
 ## License
 
